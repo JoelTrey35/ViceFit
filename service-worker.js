@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "vicefit-v1";
+const CACHE_NAME = "vicefit-v2";
 
 const FILES_TO_CACHE = [
   "./",
