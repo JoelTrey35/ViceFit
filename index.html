@@ -33,6 +33,8 @@ footer{text-align:center;color:#766b80;font-size:9px;letter-spacing:1px;margin-t
 @media(max-width:760px){.app{padding:14px 12px 35px}.layout{grid-template-columns:1fr;gap:12px}.sidebar{position:static;padding:9px}.profile-mini,.side-note{display:none}.nav{display:flex;overflow:auto;gap:4px}.nav button{flex:1;justify-content:center;white-space:nowrap;padding:9px 10px}.nav button .ico{display:none}.stats{grid-template-columns:1fr}.stat{padding:14px}.two,.stat-detail,.profile-grid{grid-template-columns:1fr}.heading{align-items:start;flex-direction:column}.datebox{text-align:left}.quick{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:390px){.quick{grid-template-columns:1fr}.quick button{display:flex;align-items:center;gap:10px}.quick i{display:inline}.quick b{margin:0}.quick small{margin-left:auto}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
 </style>
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#100b18">
 </head>
 <body>
 <div class="app">
@@ -145,6 +147,13 @@ $('export').addEventListener('click',()=>{const rows=[['date','type','minutes','
 $('download-backup').addEventListener('click',()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({app:'VICEFIT',version:'1.1',entries},null,2)],{type:'application/json'}));a.download='vicefit-backup.json';a.click();URL.revokeObjectURL(a.href)});
 $('restore-file').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const data=JSON.parse(await file.text());if(!Array.isArray(data.entries))throw Error();if(confirm('Replace the current VICEFIT activity list with this backup?')){entries=data.entries.filter(x=>x&&['strength','cardio','focus'].includes(x.type)&&Number.isFinite(Number(x.minutes))&&x.date);persist();go('home')}}catch(err){alert('That backup file could not be read.')}e.target.value=''});
 render();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js");
+  });
+}
 </script>
 </body>
 </html>
